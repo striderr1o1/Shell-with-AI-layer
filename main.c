@@ -34,21 +34,33 @@ int main() {
 
         // extract flag/options
         int number_of_flags = 0;
-        while(commandline_input[i] != '\n'){
-            if (commandline_input[i] == '-'){
-                number_of_flags++;
-                // iterate till next whitespace and store the flag letter in a string
-                char *str = malloc(3 * sizeof(char));
-                int j = 0;
-                while(commandline_input[i] != ' ' || j != 3){
-                    str[j] = commandline_input[i];
-                    i++;
-                    j++;
+        //while(commandline_input[i] != ' '){
+        //    if (commandline_input[i] == '-'){
+        //        number_of_flags++;
+        //        // iterate till next whitespace and store the flag letter in a string
+        //        char *str = malloc(3 * sizeof(char));
+        //        int j = 0;
+        //        while(j <= 3){
+        //            str[j] = commandline_input[i];
+        //            printf("%c", str[j]);
+        //            i++;
+        //            j++;
+        //        }
+        //       //printf("%s", str); 
+        //    }
+        //    i++;
+        //}
+        char* flag = malloc(3 * sizeof(char));
+        if (commandline_input[i] == '-'){
+            int j = 0;
+            while(commandline_input[i] != ' '){
+                flag[j] = commandline_input[i];
+                //printf("%i", flag[j]);     
+                j++; i++;
+                if(j == 3){
+                    break;
                 }
-                i++;
-               //printf("%s", str); 
             }
-            i++;
         }
     }
     return 0;
