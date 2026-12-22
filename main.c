@@ -41,6 +41,7 @@ int main() {
                 break;
             }
         }
+        
         //command is parsed and stored in command_string
 
         // extract flag/options
@@ -51,6 +52,9 @@ int main() {
             while(commandline_input[i] != ' '){
                 flag[j] = commandline_input[i];
                 //printf("%c", flag[j]);     
+                if (j ==2){
+                    flag[j] = '\0';
+                }
                 j++; i++;
                 if(j == 3){
                     break;
@@ -102,7 +106,15 @@ int main() {
             }
             else if(pid == 0){
                 // child process
-                int status = system(commandline_input);
+                if (strcmp(flag, "") == 0){
+                    char *argv[] = {command_string, NULL};
+                    execvp(argv[0], argv);
+                }
+                else{
+                    char *argv[] = {command_string, flag, NULL};
+                    execvp(argv[0], argv);
+                }
+                //int status = system(commandline_input);
             }
             else{
                 //parent process
